@@ -301,8 +301,8 @@ function photo(ctx,s,w,h,view=s.view){
  const [x,y,dw,dh]=fitted(s.img,w,h,view,s.transparent||s.img.width/s.img.height<1.12);
  ctx.fillStyle='#233250';ctx.fillRect(0,0,w,h);
  if(s.transparent||x>0||y>0||dw+x<w-1||dh+y<h-1){
-   ctx.save();ctx.filter='blur('+Math.max(6,w/50)+'px) brightness(.58)';
-   ctx.drawImage(s.transparent?skyArt:s.img,...fitted(s.transparent?skyArt:s.img,w,h,{x:0,y:0,z:1.2}));ctx.restore();
+   ctx.drawImage(skyArt,...fitted(skyArt,w,h,{x:0,y:0,z:1}));
+   ctx.fillStyle='rgba(21,31,60,.32)';ctx.fillRect(0,0,w,h);
  }
  ctx.drawImage(s.img,x,y,dw,dh);
 }
@@ -615,10 +615,9 @@ function drawCardImage(c,s){
  const v=s.cardView||automaticCard(s);
  c.save();c.translate(263,291);
  const [x,y,w,h]=fitted(s.img,178,248,v);
- if(x>0||y>0||x+w<177.99||y+h<247.99){
-  c.save();c.filter='blur(7px) brightness(.55)';
-  c.drawImage(s.img,...fitted(s.img,178,248,{x:0,y:0,z:1.3}));c.restore();
- }
+ const backdrop=c.createLinearGradient(0,0,0,248);
+ backdrop.addColorStop(0,'#705343');backdrop.addColorStop(.4,'#b78b56');backdrop.addColorStop(1,'#302637');
+ c.fillStyle=backdrop;c.fillRect(0,0,178,248);
  c.drawImage(s.img,x,y,w,h);
  c.restore();
 }
